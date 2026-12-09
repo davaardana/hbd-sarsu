@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UNDANGAN DIGITAL SPESIAL UNTUK ARTHA
+   UNDANGAN DIGITAL SPESIAL UNTUK NANA
    Three.js "Hyperspeed" Pink/Magenta Gradient Background & Invitation Logic
    ========================================================================== */
 

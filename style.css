@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UNDANGAN DIGITAL SPESIAL UNTUK ARTHA (REACT BITS HYPERSPEED PINK GRADIENT)
+   UNDANGAN DIGITAL SPESIAL UNTUK NANA (REACT BITS HYPERSPEED PINK GRADIENT)
    ========================================================================== */
 
 /* Reset & Global Styles */
@@ -226,7 +226,7 @@ html, body {
     position: relative;
 }
 
-/* Red Heart PNG (Di Belakang Teks Hello Artha, Agak ke Kanan) */
+/* Red Heart PNG (Di Belakang Teks Hello Nana, Agak ke Kanan) */
 .heart-stipple-wrapper {
     position: absolute;
     top: -20px;
@@ -250,7 +250,7 @@ html, body {
     filter: drop-shadow(0 6px 20px rgba(255, 42, 133, 0.5));
 }
 
-/* Calligraphy Heading Top Left (HELLO ARTHA PALING DEPAN) */
+/* Calligraphy Heading Top Left (HELLO NANA PALING DEPAN) */
 .header-calligraphy {
     display: flex;
     flex-direction: column;
@@ -476,8 +476,10 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 60px 20px 40px 20px;
     padding: 30px 20px 30px 20px;
     position: relative;
+    overflow: hidden;
     overflow-x: hidden;
     overflow-y: auto;
 }
@@ -531,6 +533,7 @@ html, body {
     position: relative;
     width: 100%;
     max-width: 350px;
+    margin-top: 170px;
     margin-top: 40px;
     margin-bottom: 30px;
 }
@@ -636,7 +639,7 @@ html, body {
     line-height: 1;
 }
 
-/* Foto Artha Styling inside paper */
+/* Foto Nana Styling inside paper */
 .bila-photo-frame {
     background: #FFFFFF;
     padding: 6px 6px 10px 6px;
@@ -922,6 +925,7 @@ html, body {
     .env-fold-bottom { border-left-width: 145px; border-right-width: 145px; border-bottom-width: 105px; }
     .env-flap-top { border-left-width: 145px; border-right-width: 145px; border-top-width: 100px; }
     
+    .open-envelope-container { max-width: 310px; margin-top: 110px; }
     .open-envelope-container { max-width: 310px; margin-top: 40px; }
     .crimson-envelope { height: 280px; }
     .env-open-flap-top { border-left-width: 155px; border-right-width: 155px; border-bottom-width: 95px; top: -95px; }
