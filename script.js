@@ -163,6 +163,211 @@ document.addEventListener('DOMContentLoaded', () => {
         return flowerGroup;
     }
 
+    // 3D SUNFLOWER (Bunga Matahari)
+    function create3DSunflower(scale = 1) {
+        const group = new THREE.Group();
+
+        // Dark brown textured seed disc
+        const discGeo = new THREE.CylinderGeometry(0.62, 0.56, 0.22, 24);
+        const discMat = new THREE.MeshStandardMaterial({
+            color: 0x3a1d0d,
+            emissive: 0x1a0a02,
+            emissiveIntensity: 0.3,
+            roughness: 0.8
+        });
+        const disc = new THREE.Mesh(discGeo, discMat);
+        disc.position.y = 0.08;
+        group.add(disc);
+
+        // Golden pollen ring around disc
+        const ringGeo = new THREE.TorusGeometry(0.56, 0.08, 10, 28);
+        const pollenMat = new THREE.MeshStandardMaterial({
+            color: 0xffb703,
+            emissive: 0x7a4b00,
+            emissiveIntensity: 0.35,
+            roughness: 0.45
+        });
+        const ring = new THREE.Mesh(ringGeo, pollenMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.14;
+        group.add(ring);
+
+        // 2 staggered rings of bright golden-yellow ray petals (28 petals total)
+        const rayGeo = createCurvedPetalGeometry(0.32, 1.15, 0.08, 0.18);
+        const rayMat1 = new THREE.MeshStandardMaterial({
+            color: 0xffc300,
+            emissive: 0x553300,
+            emissiveIntensity: 0.35,
+            roughness: 0.35,
+            side: THREE.DoubleSide
+        });
+        const rayMat2 = new THREE.MeshStandardMaterial({
+            color: 0xffd60a,
+            emissive: 0x4d3000,
+            emissiveIntensity: 0.35,
+            roughness: 0.32,
+            side: THREE.DoubleSide
+        });
+
+        for (let i = 0; i < 14; i++) {
+            const pivot = new THREE.Group();
+            pivot.rotation.y = (i / 14) * Math.PI * 2;
+            const p = new THREE.Mesh(rayGeo, rayMat1);
+            p.position.set(0, 0.06, 0.52);
+            p.rotation.x = 1.38;
+            pivot.add(p);
+            group.add(pivot);
+        }
+        for (let i = 0; i < 14; i++) {
+            const pivot = new THREE.Group();
+            pivot.rotation.y = ((i + 0.5) / 14) * Math.PI * 2;
+            const p = new THREE.Mesh(rayGeo, rayMat2);
+            p.position.set(0, 0.11, 0.48);
+            p.rotation.x = 1.18;
+            pivot.add(p);
+            group.add(pivot);
+        }
+
+        // Stem & leaves
+        const stemGeo = new THREE.CylinderGeometry(0.06, 0.075, 2.5, 10);
+        const leafMat = new THREE.MeshStandardMaterial({
+            color: 0x2d8a5b,
+            emissive: 0x0b2e1d,
+            emissiveIntensity: 0.25,
+            roughness: 0.45,
+            side: THREE.DoubleSide
+        });
+        const stem = new THREE.Mesh(stemGeo, leafMat);
+        stem.position.y = -1.25;
+        group.add(stem);
+
+        const leafGeo = createCurvedPetalGeometry(0.55, 1.1, 0.14, 0.18);
+        const leaf1 = new THREE.Mesh(leafGeo, leafMat);
+        leaf1.position.set(0.05, -0.95, 0);
+        leaf1.rotation.set(1.1, 0.5, -0.35);
+        group.add(leaf1);
+
+        group.scale.setScalar(scale);
+        return group;
+    }
+
+    // 3D LILY (Bunga Lily Elegan dengan 6 Kelopak & Benang Sari Panjang)
+    function create3DLily(options = {}) {
+        const {
+            petalColor = 0xfff0f6,
+            tipColor = 0xff758f,
+            emissiveColor = 0x3b0b22,
+            scale = 1
+        } = options;
+
+        const group = new THREE.Group();
+        const lilyPetalGeo = createCurvedPetalGeometry(0.58, 1.75, 0.22, 0.65);
+
+        const outerMat = new THREE.MeshStandardMaterial({
+            color: petalColor,
+            emissive: emissiveColor,
+            emissiveIntensity: 0.35,
+            roughness: 0.28,
+            metalness: 0.06,
+            side: THREE.DoubleSide
+        });
+
+        const innerMat = new THREE.MeshStandardMaterial({
+            color: tipColor,
+            emissive: emissiveColor,
+            emissiveIntensity: 0.4,
+            roughness: 0.28,
+            metalness: 0.08,
+            side: THREE.DoubleSide
+        });
+
+        // 6 graceful star-arranged lily petals
+        for (let i = 0; i < 6; i++) {
+            const pivot = new THREE.Group();
+            pivot.rotation.y = (i / 6) * Math.PI * 2;
+            const petal = new THREE.Mesh(lilyPetalGeo, i % 2 === 0 ? outerMat : innerMat);
+            petal.rotation.x = i % 2 === 0 ? 0.92 : 0.72;
+            petal.position.y = 0.05;
+            pivot.add(petal);
+            group.add(pivot);
+        }
+
+        // 6 long protruding lily stamens + golden-orange anthers
+        const filamentMat = new THREE.MeshStandardMaterial({ color: 0xe9ffdb, roughness: 0.3 });
+        const antherMat = new THREE.MeshStandardMaterial({
+            color: 0xff8800,
+            emissive: 0x663300,
+            emissiveIntensity: 0.5,
+            roughness: 0.25
+        });
+        const filamentGeo = new THREE.CylinderGeometry(0.018, 0.022, 1.05, 8);
+        const antherGeo = new THREE.SphereGeometry(0.065, 10, 10);
+
+        for (let i = 0; i < 6; i++) {
+            const pivot = new THREE.Group();
+            pivot.rotation.y = (i / 6) * Math.PI * 2 + 0.25;
+            const fil = new THREE.Mesh(filamentGeo, filamentMat);
+            fil.position.set(0, 0.55, 0.18);
+            fil.rotation.x = 0.28;
+            pivot.add(fil);
+
+            const ant = new THREE.Mesh(antherGeo, antherMat);
+            ant.scale.set(0.7, 1.4, 0.7);
+            ant.position.set(0, 1.02, 0.32);
+            pivot.add(ant);
+            group.add(pivot);
+        }
+
+        // Stem & narrow lily leaves
+        const stemGeo = new THREE.CylinderGeometry(0.045, 0.06, 2.4, 10);
+        const leafMat = new THREE.MeshStandardMaterial({
+            color: 0x2d8a5b,
+            emissive: 0x0b2e1d,
+            emissiveIntensity: 0.25,
+            roughness: 0.45,
+            side: THREE.DoubleSide
+        });
+        const stem = new THREE.Mesh(stemGeo, leafMat);
+        stem.position.y = -1.2;
+        group.add(stem);
+
+        group.scale.setScalar(scale);
+        return group;
+    }
+
+    // 3D EXTRUDED GLOSSY HEART (Love-Love 3D)
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0, 0.25);
+    heartShape.bezierCurveTo(0, 0.25, -0.05, 0.55, -0.35, 0.55);
+    heartShape.bezierCurveTo(-0.7, 0.55, -0.7, 0.1, -0.7, 0.1);
+    heartShape.bezierCurveTo(-0.7, -0.25, -0.35, -0.55, 0, -0.8);
+    heartShape.bezierCurveTo(0.35, -0.55, 0.7, -0.25, 0.7, 0.1);
+    heartShape.bezierCurveTo(0.7, 0.1, 0.7, 0.55, 0.35, 0.55);
+    heartShape.bezierCurveTo(0.1, 0.55, 0, 0.25, 0, 0.25);
+
+    const heart3DGeo = new THREE.ExtrudeGeometry(heartShape, {
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        steps: 1,
+        bevelSize: 0.08,
+        bevelThickness: 0.08
+    });
+    heart3DGeo.center();
+
+    function create3DHeart(color = 0xff2a85, scale = 0.55) {
+        const mat = new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: 0.38,
+            roughness: 0.2,
+            metalness: 0.25
+        });
+        const mesh = new THREE.Mesh(heart3DGeo, mat);
+        mesh.scale.setScalar(scale);
+        return mesh;
+    }
+
     function init3DFlowerGarden(containerElement) {
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x0b0312, 0.032);
@@ -197,22 +402,24 @@ document.addEventListener('DOMContentLoaded', () => {
         goldLight.position.set(0, 6, 4);
         scene.add(goldLight);
 
-        // Build 3D Flower Bouquet framing the viewport
+        // Build Mixed 3D Flower Bouquet (Sunflowers, Lilies, Roses & 3D Hearts) framing the viewport
         const flowerSpecs = [
-            { x: -6.2, y: 3.1, z: -1.5, rx: 0.45, ry: 0.4, rz: -0.25, scale: 1.25, petalColor: 0xff2a85, innerColor: 0xff85b3, emissiveColor: 0x4a0624 },
-            { x: 6.4, y: 3.4, z: -2.0, rx: 0.5, ry: -0.5, rz: 0.28, scale: 1.2, petalColor: 0xc77dff, innerColor: 0xe0aaff, emissiveColor: 0x2d0b4a },
-            { x: -5.8, y: -2.8, z: -0.8, rx: 0.35, ry: 0.55, rz: -0.35, scale: 1.35, petalColor: 0xff5c8a, innerColor: 0xffb3c6, emissiveColor: 0x45091d },
-            { x: 5.9, y: -2.9, z: -1.2, rx: 0.38, ry: -0.45, rz: 0.3, scale: 1.3, petalColor: 0xff758f, innerColor: 0xffccd5, emissiveColor: 0x470b1a },
-            { x: -3.6, y: 4.5, z: -4.5, rx: 0.6, ry: 0.25, rz: -0.15, scale: 0.95, petalColor: 0xffb703, innerColor: 0xffe066, emissiveColor: 0x3b2200 },
-            { x: 3.9, y: 4.4, z: -4.8, rx: 0.55, ry: -0.3, rz: 0.2, scale: 0.95, petalColor: 0xf72585, innerColor: 0xff8fab, emissiveColor: 0x400521 },
-            { x: -7.8, y: 0.2, z: -3.5, rx: 0.4, ry: 0.7, rz: -0.2, scale: 1.1, petalColor: 0xe040fb, innerColor: 0xf3b0ff, emissiveColor: 0x350842 },
-            { x: 7.9, y: 0.3, z: -3.8, rx: 0.42, ry: -0.7, rz: 0.22, scale: 1.1, petalColor: 0xff4d6d, innerColor: 0xffa6b8, emissiveColor: 0x420815 },
-            { x: -2.4, y: -4.4, z: -4.0, rx: 0.3, ry: 0.2, rz: -0.1, scale: 0.9, petalColor: 0xff85a1, innerColor: 0xffd6e0, emissiveColor: 0x380c19 },
-            { x: 2.6, y: -4.3, z: -4.2, rx: 0.32, ry: -0.25, rz: 0.12, scale: 0.9, petalColor: 0xb5179e, innerColor: 0xf77fbe, emissiveColor: 0x2e0428 }
+            { type: 'sunflower', x: -6.4, y: 3.3, z: -1.5, rx: 0.55, ry: 0.45, rz: -0.2, scale: 1.15 },
+            { type: 'lily', x: 6.4, y: 3.4, z: -1.8, rx: 0.5, ry: -0.5, rz: 0.25, scale: 1.15, petalColor: 0xfff0f6, tipColor: 0xff85b3, emissiveColor: 0x3b0b22 },
+            { type: 'lily', x: -6.0, y: -2.6, z: -1.0, rx: 0.4, ry: 0.5, rz: -0.3, scale: 1.2, petalColor: 0xf3e8ff, tipColor: 0xc77dff, emissiveColor: 0x2d0b4a },
+            { type: 'sunflower', x: 6.1, y: -2.8, z: -1.2, rx: 0.5, ry: -0.45, rz: 0.25, scale: 1.15 },
+            { type: 'rose', x: -7.9, y: 0.3, z: -3.0, rx: 0.4, ry: 0.65, rz: -0.2, scale: 1.1, petalColor: 0xff2a85, innerColor: 0xff85b3, emissiveColor: 0x4a0624 },
+            { type: 'rose', x: 7.9, y: 0.3, z: -3.2, rx: 0.42, ry: -0.65, rz: 0.22, scale: 1.1, petalColor: 0xe63946, innerColor: 0xff758f, emissiveColor: 0x45070e },
+            { type: 'lily', x: -3.8, y: 4.6, z: -4.5, rx: 0.6, ry: 0.25, rz: -0.15, scale: 0.9, petalColor: 0xffffff, tipColor: 0xffb3c6, emissiveColor: 0x380c19 },
+            { type: 'sunflower', x: 3.9, y: 4.5, z: -4.6, rx: 0.55, ry: -0.3, rz: 0.2, scale: 0.85 }
         ];
 
         const flowers = flowerSpecs.map((spec, idx) => {
-            const mesh = create3DFlower(spec);
+            let mesh;
+            if (spec.type === 'sunflower') mesh = create3DSunflower(spec.scale);
+            else if (spec.type === 'lily') mesh = create3DLily(spec);
+            else mesh = create3DFlower(spec);
+
             mesh.position.set(spec.x, spec.y, spec.z);
             mesh.rotation.set(spec.rx, spec.ry, spec.rz);
             scene.add(mesh);
@@ -225,6 +432,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 pulse: 0
             };
         });
+
+        // Floating 3D Hearts (Love-Love) around the scene
+        const floatingHearts = [];
+        const heartColors = [0xff2a85, 0xff4d6d, 0xff85b3, 0xe040fb];
+        for (let i = 0; i < 14; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const hx = side * (3.8 + Math.random() * 4.5);
+            const hy = (Math.random() - 0.5) * 8.5;
+            const hz = -2.5 + Math.random() * 4.0;
+            const hMesh = create3DHeart(heartColors[i % heartColors.length], 0.38 + Math.random() * 0.25);
+            hMesh.position.set(hx, hy, hz);
+            scene.add(hMesh);
+            floatingHearts.push({
+                mesh: hMesh,
+                baseY: hy,
+                phase: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 1.4
+            });
+        }
 
         // 3D Falling / Floating Petals
         const floatingPetalGeo = createCurvedPetalGeometry(0.28, 0.42, 0.08, 0.08);
@@ -548,6 +774,32 @@ document.addEventListener('DOMContentLoaded', () => {
                     scene.remove(bp.mesh);
                     bp.mesh.material.dispose();
                     burstPetals.splice(i, 1);
+                }
+            }
+
+            // Animate floating 3D Hearts (Love-Love)
+            for (let i = 0; i < floatingHearts.length; i++) {
+                const fh = floatingHearts[i];
+                fh.mesh.position.y = fh.baseY + Math.sin(elapsed * 1.4 + fh.phase) * 0.25;
+                fh.mesh.rotation.y += fh.spin * delta;
+                fh.mesh.rotation.z = Math.sin(elapsed + fh.phase) * 0.12;
+            }
+
+            // Animate 3D Explosion Objects (Sunflowers, Lilies, Hearts)
+            for (let i = burst3DObjects.length - 1; i >= 0; i--) {
+                const bo = burst3DObjects[i];
+                bo.life -= delta;
+                bo.vel.y -= 2.4 * delta;
+                bo.mesh.position.addScaledVector(bo.vel, delta);
+                bo.mesh.rotation.x += bo.spin.x * delta;
+                bo.mesh.rotation.y += bo.spin.y * delta;
+                bo.mesh.rotation.z += bo.spin.z * delta;
+                if (bo.life < 0.8) {
+                    bo.mesh.scale.multiplyScalar(0.95);
+                }
+                if (bo.life <= 0) {
+                    scene.remove(bo.mesh);
+                    burst3DObjects.splice(i, 1);
                 }
             }
 
@@ -1086,30 +1338,30 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(createParticle, 1100);
 
     function createHeartBurst(x, y) {
-        const burstIcons = ['🌸', '💖', '🎂', '✨', '🐑', '🌷'];
-        for (let i = 0; i < 12; i++) {
+        const burstIcons = ['🌻', '💐', '💖', '❤️', '🎂', '✨', '🌷'];
+        for (let i = 0; i < 20; i++) {
             const el = document.createElement('div');
             el.textContent = burstIcons[i % burstIcons.length];
             el.style.position = 'fixed';
             el.style.left = `${x}px`;
             el.style.top = `${y}px`;
-            el.style.fontSize = '22px';
+            el.style.fontSize = `${22 + Math.random() * 12}px`;
             el.style.pointerEvents = 'none';
             el.style.zIndex = '9999';
-            el.style.transition = 'all 1.1s ease-out';
+            el.style.transition = 'all 1.3s cubic-bezier(0.16, 1, 0.3, 1)';
             document.body.appendChild(el);
 
-            const angle = (i / 12) * Math.PI * 2;
-            const velocity = 70 + Math.random() * 55;
+            const angle = (i / 20) * Math.PI * 2;
+            const velocity = 90 + Math.random() * 90;
             const dx = Math.cos(angle) * velocity;
-            const dy = Math.sin(angle) * velocity;
+            const dy = Math.sin(angle) * velocity - 25;
 
             requestAnimationFrame(() => {
-                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.45) rotate(${Math.random() * 90 - 45}deg)`;
+                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.6) rotate(${Math.random() * 140 - 70}deg)`;
                 el.style.opacity = '0';
             });
 
-            setTimeout(() => el.remove(), 1100);
+            setTimeout(() => el.remove(), 1300);
         }
     }
 
