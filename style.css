@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UNDANGAN DIGITAL SPESIAL UNTUK NANA (REACT BITS HYPERSPEED PINK GRADIENT)
+   UNDANGAN DIGITAL SPESIAL UNTUK SARSU (3D FLOWER GARDEN)
    ========================================================================== */
 
 /* Reset & Global Styles */
@@ -283,7 +283,7 @@ body {
     position: relative;
 }
 
-/* Red Heart PNG (Di Belakang Teks Hello Nana, Agak ke Kanan) */
+/* Red Heart PNG (Di Belakang Teks Happy 23rd Sarsu, Agak ke Kanan) */
 .heart-stipple-wrapper {
     position: absolute;
     top: -20px;
@@ -825,7 +825,7 @@ body {
 }
 
 /* Foto Sarsu Interactive Polaroid Gallery inside paper (Larger & Responsive) */
-.bila-photo-frame {
+.sarsu-photo-frame {
     background: #FFFFFF;
     padding: 10px 10px 12px 10px;
     border-radius: 8px;
@@ -842,11 +842,11 @@ body {
     align-items: center;
 }
 
-.bila-photo-frame:hover {
+.sarsu-photo-frame:hover {
     transform: rotate(0deg) scale(1.01);
 }
 
-.bila-photo-wrapper {
+.sarsu-photo-wrapper {
     width: 100%;
     overflow: hidden;
     border-radius: 5px;
@@ -855,7 +855,7 @@ body {
     background: #F6EFE6;
 }
 
-.bila-photo {
+.sarsu-photo {
     width: 100%;
     height: auto;
     max-height: 360px;
@@ -1329,8 +1329,8 @@ body {
 @media (max-width: 768px) {
     .page-opened { padding: 88px 14px 35px 14px; }
     .open-envelope-container { max-width: min(410px, 92vw); margin: 48px auto 24px auto; }
-    .bila-photo-frame { max-width: 300px; }
-    .bila-photo { max-height: 320px; }
+    .sarsu-photo-frame { max-width: 300px; }
+    .sarsu-photo { max-height: 320px; }
 }
 
 @media (max-width: 520px) {
@@ -1361,8 +1361,8 @@ body {
     .env-open-flap-top { top: -54px; height: 54px; }
     .torn-paper-letter { width: calc(100% - 20px); margin: -28px auto 0 auto; padding: 16px 12px; }
     .letter-salutation { font-size: 30px; }
-    .bila-photo-frame { max-width: 270px; padding: 8px 8px 10px 8px; }
-    .bila-photo { max-height: 290px; }
+    .sarsu-photo-frame { max-width: 270px; padding: 8px 8px 10px 8px; }
+    .sarsu-photo { max-height: 290px; }
     .photo-thumb { width: 24px; height: 24px; }
     .letter-body { font-size: 11px; }
     .letter-signature { font-size: 26px; }

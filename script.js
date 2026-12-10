@@ -654,14 +654,28 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        function triggerBurst(withCakeAndFlowers = false) {
+        function screenTo3DOrigin(clientX, clientY, targetZ = 3.2) {
+            if (typeof clientX !== 'number' || typeof clientY !== 'number') {
+                return new THREE.Vector3(0, -0.5, targetZ);
+            }
+            const ndcX = (clientX / window.innerWidth) * 2 - 1;
+            const ndcY = -(clientY / window.innerHeight) * 2 + 1;
+            const vec = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(camera);
+            const dir = vec.sub(camera.position).normalize();
+            const dist = (targetZ - camera.position.z) / dir.z;
+            return camera.position.clone().add(dir.multiplyScalar(dist));
+        }
+
+        function triggerBurst(withCakeAndFlowers = false, clientX = null, clientY = null) {
             flowers.forEach(f => {
                 f.pulse = 0.5;
             });
+            const origin = screenTo3DOrigin(clientX, clientY, 3.2);
+
             if (withCakeAndFlowers) {
                 spawnCelebration3D();
 
-                // MASSIVE "WAH" 3D EXPLOSION: 3D Sunflowers, 3D Lilies, and 3D Hearts bursting outward!
+                // MASSIVE "WAH" 3D EXPLOSION: 3D Sunflowers, 3D Lilies, and 3D Hearts bursting outward from the click!
                 for (let i = 0; i < 24; i++) {
                     let obj;
                     if (i % 3 === 0) {
@@ -676,11 +690,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         obj = create3DHeart(heartColors[i % heartColors.length], 0.45 + Math.random() * 0.3);
                     }
 
-                    obj.position.set((Math.random() - 0.5) * 2, -0.5, 3.2);
+                    obj.position.set(origin.x + (Math.random() - 0.5) * 0.8, origin.y + (Math.random() - 0.5) * 0.6, origin.z);
                     scene.add(obj);
 
                     const angle = (i / 24) * Math.PI * 2 + Math.random() * 0.3;
-                    const speed = 4.2 + Math.random() * 4.5;
+                    const speed = 4.6 + Math.random() * 4.5;
                     burst3DObjects.push({
                         mesh: obj,
                         vel: new THREE.Vector3(
@@ -698,7 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Plus 75 fast swirling 3D petals & mini 3D hearts
+            // Plus 75 fast swirling 3D petals & mini 3D hearts from the click point
             for (let i = 0; i < 75; i++) {
                 const isHeart = i % 3 === 0;
                 const mesh = isHeart
@@ -710,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         roughness: 0.3,
                         side: THREE.DoubleSide
                     }));
-                mesh.position.set(0, 0, 2.5);
+                mesh.position.set(origin.x, origin.y, origin.z - 0.5);
                 scene.add(mesh);
 
                 const theta = Math.random() * Math.PI * 2;
@@ -1327,8 +1341,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (wishBurstBtn) {
         wishBurstBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (flowerSceneCtrl) flowerSceneCtrl.triggerBurst(true);
-            createHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+            const rect = wishBurstBtn.getBoundingClientRect();
+            const clickX = (e.clientX && e.clientX > 0) ? e.clientX : (rect.left + rect.width / 2);
+            const clickY = (e.clientY && e.clientY > 0) ? e.clientY : (rect.top + rect.height / 2);
+            if (flowerSceneCtrl) flowerSceneCtrl.triggerBurst(true, clickX, clickY);
+            createHeartBurst(clickX, clickY);
             if (!isMusicPlaying) playMusic();
             if (celebrationToast) {
                 celebrationToast.classList.remove('hidden');
@@ -1366,39 +1383,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function createHeartBurst(x, y) {
         const burstIcons = ['🌻', '💐', '💖', '❤️', '🎂', '✨', '🌷', '🌸'];
-        // 1. Radial explosion right at click/tap position (in front of card!)
-        for (let i = 0; i < 24; i++) {
+        // 1. Radial explosion strictly centered on exact click/tap point (Windows, Mac, Tablet & HP!)
+        for (let i = 0; i < 28; i++) {
             const el = document.createElement('div');
             el.textContent = burstIcons[i % burstIcons.length];
             el.style.position = 'fixed';
             el.style.left = `${x}px`;
             el.style.top = `${y}px`;
+            el.style.transform = 'translate(-50%, -50%) scale(0.4)';
+            el.style.opacity = '1';
             el.style.fontSize = `${24 + Math.random() * 14}px`;
             el.style.pointerEvents = 'none';
             el.style.zIndex = '9999';
-            el.style.transition = 'all 1.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.transition = 'transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.4s ease-out';
             document.body.appendChild(el);
 
-            const angle = (i / 24) * Math.PI * 2;
-            const velocity = 85 + Math.random() * 115;
-            const dx = Math.cos(angle) * velocity;
-            const dy = Math.sin(angle) * velocity - 40;
+            // Force layout reflow so CSS transition always fires cleanly on Windows & Mac
+            void el.offsetWidth;
 
-            requestAnimationFrame(() => {
-                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.65) rotate(${Math.random() * 160 - 80}deg)`;
-                el.style.opacity = '0';
-            });
+            const angle = (i / 28) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+            const velocity = 95 + Math.random() * 140;
+            const dx = Math.cos(angle) * velocity;
+            const dy = Math.sin(angle) * velocity - 35;
+
+            el.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.6) rotate(${Math.random() * 180 - 90}deg)`;
+            el.style.opacity = '0';
 
             setTimeout(() => el.remove(), 1450);
         }
 
-        // 2. Full-screen top shower (Sunflowers, Lilies, Hearts & Cakes) visible on HP, Tablet & Laptop!
+        // 2. Full-screen top shower (Sunflowers, Lilies, Hearts & Cakes)
         for (let i = 0; i < 22; i++) {
             const drop = document.createElement('div');
             drop.textContent = burstIcons[i % burstIcons.length];
             drop.style.position = 'fixed';
             drop.style.left = `${5 + Math.random() * 90}vw`;
             drop.style.top = `-40px`;
+            drop.style.opacity = '1';
             drop.style.fontSize = `${24 + Math.random() * 16}px`;
             drop.style.pointerEvents = 'none';
             drop.style.zIndex = '9999';
@@ -1406,11 +1427,11 @@ document.addEventListener('DOMContentLoaded', () => {
             drop.style.transition = `transform ${dur}s cubic-bezier(0.2, 0.8, 0.3, 1), opacity ${dur}s ease`;
             document.body.appendChild(drop);
 
-            requestAnimationFrame(() => {
-                const driftX = (Math.random() - 0.5) * 90;
-                drop.style.transform = `translate(${driftX}px, 105vh) rotate(${Math.random() * 360 - 180}deg) scale(1.25)`;
-                drop.style.opacity = '0.1';
-            });
+            void drop.offsetWidth;
+
+            const driftX = (Math.random() - 0.5) * 90;
+            drop.style.transform = `translate(${driftX}px, 105vh) rotate(${Math.random() * 360 - 180}deg) scale(1.25)`;
+            drop.style.opacity = '0.05';
 
             setTimeout(() => drop.remove(), dur * 1000 + 100);
         }
