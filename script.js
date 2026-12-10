@@ -11,10 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('hyperspeed-container');
     let flowerSceneCtrl = null;
 
-    if (container && window.THREE) {
-        flowerSceneCtrl = init3DFlowerGarden(container);
-    }
-
     function createCurvedPetalGeometry(width, length, cupDepth, curlBack) {
         const geo = new THREE.PlaneGeometry(width, length, 8, 12);
         const pos = geo.attributes.position;
@@ -857,6 +853,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     // 2. INTERACTIVE 3D CARD TILT (PERSPECTIVE ROTATE X / Y)
     // ==========================================================================
+    if (container && window.THREE) {
+        flowerSceneCtrl = init3DFlowerGarden(container);
+    }
     const cardStage = document.getElementById('card-3d-stage');
     const crimsonEnvelope = document.querySelector('.crimson-envelope');
 
