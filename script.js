@@ -373,8 +373,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x0b0312, 0.032);
 
+        const isMobileView = window.innerWidth < 600;
         const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 150);
-        camera.position.set(0, 0.6, 13.5);
+        camera.position.set(0, 0.6, isMobileView ? 16.5 : 13.5);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -626,12 +627,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const burst3DObjects = [];
 
         function spawnCelebration3D() {
-            // Spawn 2 3D Birthday Cakes in clean foreground-left & foreground-right spots (never overlapping flowers)
+            // Spawn 2 3D Birthday Cakes framing the screen (responsive for HP & Laptop)
             if (activeCakes.length === 0) {
-                const cakePositions = [
-                    { x: -4.4, y: -0.2, z: 3.4, scale: 0.9 },
-                    { x: 4.4, y: -0.2, z: 3.4, scale: 0.9 }
-                ];
+                const mobile = window.innerWidth < 600;
+                const cakePositions = mobile
+                    ? [
+                        { x: -1.9, y: 4.1, z: 3.6, scale: 0.62 },
+                        { x: 1.9, y: 4.1, z: 3.6, scale: 0.62 }
+                    ]
+                    : [
+                        { x: -4.4, y: -0.2, z: 3.4, scale: 0.9 },
+                        { x: 4.4, y: -0.2, z: 3.4, scale: 0.9 }
+                    ];
                 cakePositions.forEach((pos, idx) => {
                     const cake = create3DBirthdayCake();
                     cake.position.set(pos.x, pos.y - 3, pos.z);
@@ -1358,30 +1365,54 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(createParticle, 1100);
 
     function createHeartBurst(x, y) {
-        const burstIcons = ['🌻', '💐', '💖', '❤️', '🎂', '✨', '🌷'];
-        for (let i = 0; i < 20; i++) {
+        const burstIcons = ['🌻', '💐', '💖', '❤️', '🎂', '✨', '🌷', '🌸'];
+        // 1. Radial explosion right at click/tap position (in front of card!)
+        for (let i = 0; i < 24; i++) {
             const el = document.createElement('div');
             el.textContent = burstIcons[i % burstIcons.length];
             el.style.position = 'fixed';
             el.style.left = `${x}px`;
             el.style.top = `${y}px`;
-            el.style.fontSize = `${22 + Math.random() * 12}px`;
+            el.style.fontSize = `${24 + Math.random() * 14}px`;
             el.style.pointerEvents = 'none';
             el.style.zIndex = '9999';
-            el.style.transition = 'all 1.3s cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.transition = 'all 1.45s cubic-bezier(0.16, 1, 0.3, 1)';
             document.body.appendChild(el);
 
-            const angle = (i / 20) * Math.PI * 2;
-            const velocity = 90 + Math.random() * 90;
+            const angle = (i / 24) * Math.PI * 2;
+            const velocity = 85 + Math.random() * 115;
             const dx = Math.cos(angle) * velocity;
-            const dy = Math.sin(angle) * velocity - 25;
+            const dy = Math.sin(angle) * velocity - 40;
 
             requestAnimationFrame(() => {
-                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.6) rotate(${Math.random() * 140 - 70}deg)`;
+                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.65) rotate(${Math.random() * 160 - 80}deg)`;
                 el.style.opacity = '0';
             });
 
-            setTimeout(() => el.remove(), 1300);
+            setTimeout(() => el.remove(), 1450);
+        }
+
+        // 2. Full-screen top shower (Sunflowers, Lilies, Hearts & Cakes) visible on HP, Tablet & Laptop!
+        for (let i = 0; i < 22; i++) {
+            const drop = document.createElement('div');
+            drop.textContent = burstIcons[i % burstIcons.length];
+            drop.style.position = 'fixed';
+            drop.style.left = `${5 + Math.random() * 90}vw`;
+            drop.style.top = `-40px`;
+            drop.style.fontSize = `${24 + Math.random() * 16}px`;
+            drop.style.pointerEvents = 'none';
+            drop.style.zIndex = '9999';
+            const dur = 1.6 + Math.random() * 1.1;
+            drop.style.transition = `transform ${dur}s cubic-bezier(0.2, 0.8, 0.3, 1), opacity ${dur}s ease`;
+            document.body.appendChild(drop);
+
+            requestAnimationFrame(() => {
+                const driftX = (Math.random() - 0.5) * 90;
+                drop.style.transform = `translate(${driftX}px, 105vh) rotate(${Math.random() * 360 - 180}deg) scale(1.25)`;
+                drop.style.opacity = '0.1';
+            });
+
+            setTimeout(() => drop.remove(), dur * 1000 + 100);
         }
     }
 
