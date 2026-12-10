@@ -557,10 +557,8 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px 40px 20px;
-    padding: 30px 20px 30px 20px;
+    padding: 86px 16px 40px 16px;
     position: relative;
-    overflow: hidden;
     overflow-x: hidden;
     overflow-y: auto;
 }
@@ -609,13 +607,74 @@ html, body {
     transform: scale(1.05);
 }
 
-/* Open Crimson Envelope Wrapper with 3D Perspective (Responsive Fluid) */
+/* Real Tactile Mode Switcher Buttons: Card Birthday & Song Birthday */
+.mode-switcher-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    z-index: 40;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(145deg, rgba(45, 16, 48, 0.88), rgba(24, 8, 28, 0.92));
+    color: #F8D8EB;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(255, 42, 133, 0.35);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #FF2A85 0%, #D81B60 55%, #9C27B0 100%);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
+    box-shadow:
+        0 10px 26px rgba(255, 42, 133, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.4);
+}
+
+.mode-btn-img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.mode-btn-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Open Crimson Envelope Wrapper with 3D Perspective (Centered!) */
 .open-envelope-container {
     position: relative;
     width: 100%;
     max-width: min(460px, 92vw);
-    margin-top: 85px;
-    margin-bottom: 40px;
+    margin: 56px auto 24px auto;
     perspective: 1200px;
     transform-style: preserve-3d;
 }
@@ -623,10 +682,11 @@ html, body {
 .crimson-envelope {
     position: relative;
     width: 100%;
-    height: 360px;
+    height: auto;
+    padding: 16px 0 46px 0;
     background: var(--color-crimson-env);
     background-image: radial-gradient(circle at 50% 50%, #8C111C 0%, #5E0710 100%);
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: 
         0 25px 50px rgba(0, 0, 0, 0.7),
         0 0 30px rgba(255, 42, 133, 0.3);
@@ -637,10 +697,10 @@ html, body {
 /* Open Flap top triangle pointing UP (Fluid %) */
 .env-open-flap-top {
     position: absolute;
-    top: -115px;
+    top: -68px;
     left: 0;
     width: 100%;
-    height: 115px;
+    height: 68px;
     background: linear-gradient(180deg, #9E1420 0%, #8C111C 100%);
     clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.3));
@@ -657,12 +717,11 @@ html, body {
     z-index: 3;
 }
 
-/* Ripped / Deckle Edge Textured Vintage Paper Letter inside envelope */
+/* Ripped / Deckle Edge Textured Vintage Paper Letter inside envelope (Centered in flow) */
 .torn-paper-letter {
-    position: absolute;
-    top: -165px;
-    left: 12px;
-    right: 12px;
+    position: relative;
+    width: calc(100% - 26px);
+    margin: -36px auto 0 auto;
     background-color: #FAF4E8;
     background-image:
         linear-gradient(rgba(255, 250, 242, 0.80), rgba(252, 245, 232, 0.84)),
@@ -675,14 +734,13 @@ html, body {
         0 8px 24px rgba(0, 0, 0, 0.25);
     z-index: 10;
     padding: 20px 16px 18px 16px;
-    transform: rotate(-1deg) translateZ(18px);
-    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.45s ease;
+    transform: rotate(-0.5deg) translateZ(18px);
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .torn-paper-letter:hover,
 .torn-paper-letter.expanded {
-    top: -195px;
-    transform: rotate(0deg) scale(1.015) translateZ(26px);
+    transform: rotate(0deg) scale(1.01) translateZ(26px);
     z-index: 20;
     box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
 }
@@ -952,13 +1010,13 @@ html, body {
     margin-top: -4px;
 }
 
-/* Front envelope pockets (Fluid % so it scales across HP, Tablet & Laptop) */
+/* Front envelope pockets (Fluid % framing the bottom of centered card) */
 .env-open-pocket-left {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 52%;
-    height: 100%;
+    height: 180px;
     background: #7A0C16;
     clip-path: polygon(0 0, 100% 100%, 0 100%);
     z-index: 5;
@@ -969,7 +1027,7 @@ html, body {
     bottom: 0;
     right: 0;
     width: 52%;
-    height: 100%;
+    height: 180px;
     background: #6E0912;
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
     z-index: 5;
@@ -980,11 +1038,145 @@ html, body {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 48%;
+    height: 95px;
     background: #850E19;
     clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     z-index: 6;
     filter: drop-shadow(0 -3px 6px rgba(0,0,0,0.3));
+}
+
+/* Song Birthday Dedicated Panel & Celebration Toast */
+.song-birthday-panel {
+    width: 100%;
+    max-width: min(460px, 92vw);
+    margin: 12px auto 30px auto;
+    perspective: 1200px;
+}
+
+.song-card-3d {
+    background: linear-gradient(145deg, rgba(36, 12, 42, 0.92), rgba(18, 6, 24, 0.95));
+    border: 1px solid rgba(255, 102, 178, 0.45);
+    border-radius: 18px;
+    padding: 22px 18px;
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(255, 42, 133, 0.25);
+    backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+.song-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.song-bouquet-img {
+    width: 115px;
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(255, 42, 133, 0.4));
+    animation: floatBounce 3s ease-in-out infinite;
+}
+
+.song-card-title {
+    font-family: var(--font-script);
+    font-size: 36px;
+    color: #FFF;
+    line-height: 1.05;
+    text-shadow: 0 0 18px rgba(255, 42, 133, 0.8);
+}
+
+.song-card-sub {
+    font-size: 12.5px;
+    color: #F4CBE2;
+    line-height: 1.45;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.song-item-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFF;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.song-item-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 42, 133, 0.22);
+}
+
+.song-item-btn.active {
+    background: linear-gradient(135deg, rgba(255, 42, 133, 0.42), rgba(156, 39, 176, 0.42));
+    border-color: rgba(255, 133, 192, 0.8);
+    box-shadow: 0 6px 18px rgba(255, 42, 133, 0.3);
+}
+
+.song-item-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.song-item-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+}
+
+.song-item-meta strong {
+    font-size: 13px;
+    color: #FFF;
+}
+
+.song-item-meta span {
+    font-size: 11px;
+    color: #E2B8D2;
+}
+
+.song-play-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #FF2A85;
+    color: #FFF;
+    flex-shrink: 0;
+}
+
+.celebration-toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 150;
+    background: linear-gradient(135deg, rgba(34, 10, 38, 0.94), rgba(120, 12, 64, 0.94));
+    border: 1px solid rgba(255, 209, 102, 0.6);
+    color: #FFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    max-width: 90vw;
 }
 
 /* Envelope Branding Text */
@@ -1130,19 +1322,20 @@ html, body {
 
 /* Responsive adjustments for Tablet & Mobile Phones */
 @media (max-width: 768px) {
-    .page-opened { padding: 75px 16px 35px 16px; }
-    .open-envelope-container { max-width: min(410px, 92vw); margin-top: 75px; }
+    .page-opened { padding: 88px 14px 35px 14px; }
+    .open-envelope-container { max-width: min(410px, 92vw); margin: 48px auto 24px auto; }
     .bila-photo-frame { max-width: 300px; }
     .bila-photo { max-height: 320px; }
 }
 
 @media (max-width: 520px) {
-    .music-widget { top: 10px; right: 10px; padding: 6px 10px; max-width: 235px; border-radius: 16px; }
+    .music-widget { top: 10px; right: 10px; padding: 6px 10px; max-width: 230px; border-radius: 16px; }
     .disc-container { width: 26px; height: 26px; }
     .song-title { font-size: 11px; }
     .track-chip { font-size: 9px; padding: 3px 6px; }
     .top-nav-bar { top: 10px; left: 10px; }
     .back-btn { padding: 7px 14px; font-size: 12px; }
+    .page-opened { padding: 92px 12px 32px 12px; }
 
     .word-hello { font-size: 52px; }
     .word-love { font-size: 68px; margin-left: 20px; }
@@ -1157,12 +1350,11 @@ html, body {
     .env-fold-bottom { border-left-width: 142.5px; border-right-width: 142.5px; border-bottom-width: 102px; }
     .env-flap-top { border-left-width: 142.5px; border-right-width: 142.5px; border-top-width: 98px; }
     
-    .open-envelope-container { max-width: 94vw; margin-top: 85px; }
-    .crimson-envelope { height: 300px; }
-    .env-open-flap-top { top: -90px; height: 90px; }
-    .torn-paper-letter { left: 10px; right: 10px; padding: 16px 12px; top: -135px; }
-    .torn-paper-letter:hover,
-    .torn-paper-letter.expanded { top: -150px; }
+    .mode-btn { padding: 8px 14px; font-size: 12px; }
+    .open-envelope-container { max-width: 94vw; margin: 44px auto 24px auto; }
+    .crimson-envelope { height: auto; padding: 14px 0 42px 0; }
+    .env-open-flap-top { top: -54px; height: 54px; }
+    .torn-paper-letter { width: calc(100% - 20px); margin: -28px auto 0 auto; padding: 16px 12px; }
     .letter-salutation { font-size: 30px; }
     .bila-photo-frame { max-width: 270px; padding: 8px 8px 10px 8px; }
     .bila-photo { max-height: 290px; }

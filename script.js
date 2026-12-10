@@ -289,14 +289,169 @@ document.addEventListener('DOMContentLoaded', () => {
         const starField = new THREE.Points(starGeo, starMat);
         scene.add(starField);
 
+        // 3D Birthday Cake Builder (2 Tiers + Frosting + Berries + Flickering Candles)
+        const activeCakes = [];
+        const activeExtraFlowers = [];
+
+        function create3DBirthdayCake() {
+            const cakeGroup = new THREE.Group();
+
+            // Golden cake plate
+            const plateGeo = new THREE.CylinderGeometry(1.35, 1.15, 0.12, 32);
+            const goldMat = new THREE.MeshStandardMaterial({
+                color: 0xffd166,
+                emissive: 0x553300,
+                emissiveIntensity: 0.25,
+                metalness: 0.6,
+                roughness: 0.25
+            });
+            const plate = new THREE.Mesh(plateGeo, goldMat);
+            plate.position.y = -0.65;
+            cakeGroup.add(plate);
+
+            // Bottom tier (strawberry pink)
+            const tier1Geo = new THREE.CylinderGeometry(1.05, 1.08, 0.72, 32);
+            const pinkFrostMat = new THREE.MeshStandardMaterial({
+                color: 0xff5c97,
+                emissive: 0x450922,
+                emissiveIntensity: 0.25,
+                roughness: 0.4
+            });
+            const tier1 = new THREE.Mesh(tier1Geo, pinkFrostMat);
+            tier1.position.y = -0.23;
+            cakeGroup.add(tier1);
+
+            // Cream icing ring on tier 1
+            const ring1Geo = new THREE.TorusGeometry(1.03, 0.09, 12, 32);
+            const creamMat = new THREE.MeshStandardMaterial({
+                color: 0xfff5e6,
+                emissive: 0x332211,
+                emissiveIntensity: 0.15,
+                roughness: 0.35
+            });
+            const ring1 = new THREE.Mesh(ring1Geo, creamMat);
+            ring1.rotation.x = Math.PI / 2;
+            ring1.position.y = 0.12;
+            cakeGroup.add(ring1);
+
+            // Top tier (vanilla cream)
+            const tier2Geo = new THREE.CylinderGeometry(0.72, 0.75, 0.58, 32);
+            const tier2 = new THREE.Mesh(tier2Geo, creamMat);
+            tier2.position.y = 0.42;
+            cakeGroup.add(tier2);
+
+            // Chocolate/berry drip ring on top
+            const ring2Geo = new THREE.TorusGeometry(0.71, 0.08, 12, 32);
+            const chocoMat = new THREE.MeshStandardMaterial({
+                color: 0xff2a85,
+                emissive: 0x4a0624,
+                emissiveIntensity: 0.3,
+                roughness: 0.3
+            });
+            const ring2 = new THREE.Mesh(ring2Geo, chocoMat);
+            ring2.rotation.x = Math.PI / 2;
+            ring2.position.y = 0.71;
+            cakeGroup.add(ring2);
+
+            // Strawberries / cherries around top edge
+            const berryGeo = new THREE.SphereGeometry(0.09, 12, 12);
+            const berryMat = new THREE.MeshStandardMaterial({
+                color: 0xe63946,
+                emissive: 0x4a050b,
+                emissiveIntensity: 0.3,
+                roughness: 0.25
+            });
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const berry = new THREE.Mesh(berryGeo, berryMat);
+                berry.position.set(Math.cos(a) * 0.56, 0.78, Math.sin(a) * 0.56);
+                cakeGroup.add(berry);
+            }
+
+            // 3 Glowing Birthday Candles + Flickering Flames
+            const candleGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.46, 12);
+            const candleColors = [0xff4d94, 0x4cc9f0, 0xffd166];
+            const flameGeo = new THREE.ConeGeometry(0.06, 0.16, 10);
+            const flameMat = new THREE.MeshBasicMaterial({ color: 0xffdd55 });
+            const flames = [];
+
+            for (let i = 0; i < 3; i++) {
+                const angle = (i / 3) * Math.PI * 2;
+                const cx = Math.cos(angle) * 0.22;
+                const cz = Math.sin(angle) * 0.22;
+                const candleMat = new THREE.MeshStandardMaterial({ color: candleColors[i], roughness: 0.35 });
+                const candle = new THREE.Mesh(candleGeo, candleMat);
+                candle.position.set(cx, 0.94, cz);
+                cakeGroup.add(candle);
+
+                const flame = new THREE.Mesh(flameGeo, flameMat);
+                flame.position.set(cx, 1.24, cz);
+                cakeGroup.add(flame);
+                flames.push(flame);
+            }
+
+            cakeGroup.userData.flames = flames;
+            return cakeGroup;
+        }
+
         // Burst particles pool for interactive click explosion
         const burstPetals = [];
 
-        function triggerBurst() {
+        function spawnCelebration3D() {
+            // Spawn 2 3D Birthday Cakes framing left & right of the card if not yet spawned
+            if (activeCakes.length === 0) {
+                const cakePositions = [
+                    { x: -4.9, y: -0.4, z: 1.5, scale: 1.05 },
+                    { x: 4.9, y: -0.4, z: 1.5, scale: 1.05 }
+                ];
+                cakePositions.forEach((pos, idx) => {
+                    const cake = create3DBirthdayCake();
+                    cake.position.set(pos.x, pos.y - 3, pos.z);
+                    cake.scale.setScalar(0.01);
+                    scene.add(cake);
+                    activeCakes.push({
+                        mesh: cake,
+                        targetY: pos.y,
+                        targetScale: pos.scale,
+                        phase: idx * 1.4
+                    });
+                });
+            }
+
+            // Spawn diverse extra 3D flowers (Sunflower, Rose, Lavender Tulip, Sakura)
+            const extraFlowerPalette = [
+                { petalColor: 0xffb703, innerColor: 0xffe066, emissiveColor: 0x4a2c00 }, // Sunflower
+                { petalColor: 0xe63946, innerColor: 0xff758f, emissiveColor: 0x45070e }, // Red Rose
+                { petalColor: 0x9d4edd, innerColor: 0xe0aaff, emissiveColor: 0x2d0b4a }, // Lavender Tulip
+                { petalColor: 0xff9ebb, innerColor: 0xffe5ec, emissiveColor: 0x4a1026 }  // Sakura
+            ];
+            if (activeExtraFlowers.length < 12) {
+                extraFlowerPalette.forEach((pal, idx) => {
+                    const extra = create3DFlower({ ...pal, scale: 0.78 });
+                    const side = idx % 2 === 0 ? -1 : 1;
+                    const fx = side * (3.6 + Math.random() * 3.8);
+                    const fy = (Math.random() - 0.5) * 6.5;
+                    const fz = -0.5 + Math.random() * 2.0;
+                    extra.position.set(fx, fy, fz);
+                    extra.rotation.set(0.45, side * -0.4, 0);
+                    scene.add(extra);
+                    activeExtraFlowers.push({
+                        mesh: extra,
+                        baseY: fy,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                });
+            }
+        }
+
+        function triggerBurst(withCakeAndFlowers = false) {
             flowers.forEach(f => {
-                f.pulse = 0.35;
+                f.pulse = 0.42;
             });
-            for (let i = 0; i < 36; i++) {
+            if (withCakeAndFlowers) {
+                spawnCelebration3D();
+            }
+            for (let i = 0; i < 48; i++) {
                 const mat = new THREE.MeshStandardMaterial({
                     color: petalPalette[i % petalPalette.length],
                     emissive: 0x551030,
@@ -310,15 +465,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.random() * Math.PI;
-                const speed = 3.5 + Math.random() * 5.5;
+                const speed = 3.5 + Math.random() * 6.0;
                 burstPetals.push({
                     mesh,
                     vel: new THREE.Vector3(
                         Math.sin(phi) * Math.cos(theta) * speed,
-                        Math.cos(phi) * speed + 2.0,
+                        Math.cos(phi) * speed + 2.2,
                         Math.sin(phi) * Math.sin(theta) * speed * 0.6
                     ),
-                    life: 2.6
+                    life: 2.8
                 });
             }
         }
@@ -394,6 +549,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     bp.mesh.material.dispose();
                     burstPetals.splice(i, 1);
                 }
+            }
+
+            // Animate 3D Birthday Cakes & Extra Diverse Flowers
+            for (let i = 0; i < activeCakes.length; i++) {
+                const c = activeCakes[i];
+                const floatY = c.targetY + Math.sin(elapsed * 1.4 + c.phase) * 0.18;
+                c.mesh.position.y += (floatY - c.mesh.position.y) * 0.08;
+                const curScale = c.mesh.scale.x + (c.targetScale - c.mesh.scale.x) * 0.08;
+                c.mesh.scale.setScalar(curScale);
+                c.mesh.rotation.y += delta * 0.65;
+                const flames = c.mesh.userData.flames || [];
+                flames.forEach((fl, fi) => {
+                    fl.scale.y = 0.85 + Math.sin(elapsed * 14 + fi * 2) * 0.25;
+                    fl.scale.x = 0.9 + Math.cos(elapsed * 11 + fi) * 0.15;
+                });
+            }
+
+            for (let i = 0; i < activeExtraFlowers.length; i++) {
+                const ef = activeExtraFlowers[i];
+                ef.mesh.position.y = ef.baseY + Math.sin(elapsed * 1.3 + ef.phase) * 0.22;
+                ef.mesh.rotation.y += delta * 0.4;
             }
 
             starField.rotation.y = elapsed * 0.03;
@@ -730,6 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function switchTrack(trackIdx) {
         currentTrackIdx = trackIdx;
         trackChips.forEach((chip, i) => chip.classList.toggle('active', i === trackIdx));
+        document.querySelectorAll('.song-item-btn').forEach((b, i) => b.classList.toggle('active', i === trackIdx));
         if (songTitleEl) songTitleEl.textContent = tracks[currentTrackIdx].title;
 
         if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
@@ -822,12 +999,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     if (btnBackToP1) btnBackToP1.addEventListener('click', () => showPage(page1));
 
+    const btnModeCard = document.getElementById('btn-mode-card');
+    const btnModeSong = document.getElementById('btn-mode-song');
+    const songBirthdayPanel = document.getElementById('song-birthday-panel');
+    const songItemBtns = document.querySelectorAll('.song-item-btn');
+    const songPanelPlayBtn = document.getElementById('song-panel-play-btn');
+    const celebrationToast = document.getElementById('celebration-toast');
+
+    function setPage2Mode(mode) {
+        const isCard = mode === 'card';
+        if (btnModeCard) btnModeCard.classList.toggle('active', isCard);
+        if (btnModeSong) btnModeSong.classList.toggle('active', !isCard);
+        if (cardStage) cardStage.classList.toggle('hidden', !isCard);
+        if (songBirthdayPanel) songBirthdayPanel.classList.toggle('hidden', isCard);
+    }
+
+    if (btnModeCard) {
+        btnModeCard.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setPage2Mode('card');
+        });
+    }
+
+    if (btnModeSong) {
+        btnModeSong.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setPage2Mode('song');
+        });
+    }
+
+    songItemBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(btn.dataset.track, 10) || 0;
+            switchTrack(idx);
+            songItemBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        });
+    });
+
+    if (songPanelPlayBtn) {
+        songPanelPlayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isMusicPlaying) pauseMusic();
+            else playMusic();
+        });
+    }
+
     if (wishBurstBtn) {
         wishBurstBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (flowerSceneCtrl) flowerSceneCtrl.triggerBurst();
+            if (flowerSceneCtrl) flowerSceneCtrl.triggerBurst(true);
             createHeartBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
             if (!isMusicPlaying) playMusic();
+            if (celebrationToast) {
+                celebrationToast.classList.remove('hidden');
+                setTimeout(() => celebrationToast.classList.add('hidden'), 4500);
+            }
         });
     }
 
