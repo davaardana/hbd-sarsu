@@ -24,19 +24,20 @@
 
 html {
     width: 100%;
-    overflow-x: hidden;
     background-color: #060208;
-    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
 }
 
 body {
     width: 100%;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #060208;
     font-family: var(--font-sans);
     color: #FFF;
     display: block;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Fullscreen Hyperspeed Background Container (Pink & Magenta Gradients) */
@@ -1328,8 +1329,16 @@ body {
 /* Responsive adjustments for Tablet & Mobile Phones */
 @media (max-width: 768px) {
     .page-opened { padding: 88px 14px 35px 14px; }
-    .open-envelope-container { max-width: min(410px, 92vw); margin: 48px auto 24px auto; }
-    .sarsu-photo-frame { max-width: 300px; }
+    .open-envelope-container {
+        max-width: min(410px, 92vw);
+        margin: 48px auto 24px auto;
+        perspective: none;
+        transform-style: flat;
+        touch-action: pan-y;
+    }
+    .crimson-envelope { transform-style: flat; transform: none !important; touch-action: pan-y; }
+    .torn-paper-letter { transform: rotate(-0.5deg); touch-action: pan-y; }
+    .sarsu-photo-frame { max-width: 300px; touch-action: pan-y; }
     .sarsu-photo { max-height: 320px; }
 }
 

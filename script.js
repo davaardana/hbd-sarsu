@@ -1093,12 +1093,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Desktop-only cursor trail so mobile touch-scrolling stays 60fps smooth
     window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
-    window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) {
-            handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-    }, { passive: true });
 
     setInterval(() => {
         if (Date.now() - lastMoveTime > 80 && trailPoints.length > 0) {
