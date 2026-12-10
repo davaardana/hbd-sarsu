@@ -620,15 +620,16 @@ document.addEventListener('DOMContentLoaded', () => {
             return cakeGroup;
         }
 
-        // Burst particles pool for interactive click explosion
+        // Burst particles pool for interactive click explosion ("WAH" Fireworks!)
         const burstPetals = [];
+        const burst3DObjects = [];
 
         function spawnCelebration3D() {
-            // Spawn 2 3D Birthday Cakes framing left & right of the card if not yet spawned
+            // Spawn 2 3D Birthday Cakes in clean foreground-left & foreground-right spots (never overlapping flowers)
             if (activeCakes.length === 0) {
                 const cakePositions = [
-                    { x: -4.9, y: -0.4, z: 1.5, scale: 1.05 },
-                    { x: 4.9, y: -0.4, z: 1.5, scale: 1.05 }
+                    { x: -4.4, y: -0.2, z: 3.4, scale: 0.9 },
+                    { x: 4.4, y: -0.2, z: 3.4, scale: 0.9 }
                 ];
                 cakePositions.forEach((pos, idx) => {
                     const cake = create3DBirthdayCake();
@@ -643,63 +644,78 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 });
             }
-
-            // Spawn diverse extra 3D flowers (Sunflower, Rose, Lavender Tulip, Sakura)
-            const extraFlowerPalette = [
-                { petalColor: 0xffb703, innerColor: 0xffe066, emissiveColor: 0x4a2c00 }, // Sunflower
-                { petalColor: 0xe63946, innerColor: 0xff758f, emissiveColor: 0x45070e }, // Red Rose
-                { petalColor: 0x9d4edd, innerColor: 0xe0aaff, emissiveColor: 0x2d0b4a }, // Lavender Tulip
-                { petalColor: 0xff9ebb, innerColor: 0xffe5ec, emissiveColor: 0x4a1026 }  // Sakura
-            ];
-            if (activeExtraFlowers.length < 12) {
-                extraFlowerPalette.forEach((pal, idx) => {
-                    const extra = create3DFlower({ ...pal, scale: 0.78 });
-                    const side = idx % 2 === 0 ? -1 : 1;
-                    const fx = side * (3.6 + Math.random() * 3.8);
-                    const fy = (Math.random() - 0.5) * 6.5;
-                    const fz = -0.5 + Math.random() * 2.0;
-                    extra.position.set(fx, fy, fz);
-                    extra.rotation.set(0.45, side * -0.4, 0);
-                    scene.add(extra);
-                    activeExtraFlowers.push({
-                        mesh: extra,
-                        baseY: fy,
-                        phase: Math.random() * Math.PI * 2
-                    });
-                });
-            }
         }
 
         function triggerBurst(withCakeAndFlowers = false) {
             flowers.forEach(f => {
-                f.pulse = 0.42;
+                f.pulse = 0.5;
             });
             if (withCakeAndFlowers) {
                 spawnCelebration3D();
+
+                // MASSIVE "WAH" 3D EXPLOSION: 3D Sunflowers, 3D Lilies, and 3D Hearts bursting outward!
+                for (let i = 0; i < 24; i++) {
+                    let obj;
+                    if (i % 3 === 0) {
+                        obj = create3DSunflower(0.45 + Math.random() * 0.25);
+                    } else if (i % 3 === 1) {
+                        obj = create3DLily({
+                            petalColor: i % 2 === 0 ? 0xfff0f6 : 0xf3e8ff,
+                            tipColor: i % 2 === 0 ? 0xff4d94 : 0xc77dff,
+                            scale: 0.45 + Math.random() * 0.25
+                        });
+                    } else {
+                        obj = create3DHeart(heartColors[i % heartColors.length], 0.45 + Math.random() * 0.3);
+                    }
+
+                    obj.position.set((Math.random() - 0.5) * 2, -0.5, 3.2);
+                    scene.add(obj);
+
+                    const angle = (i / 24) * Math.PI * 2 + Math.random() * 0.3;
+                    const speed = 4.2 + Math.random() * 4.5;
+                    burst3DObjects.push({
+                        mesh: obj,
+                        vel: new THREE.Vector3(
+                            Math.cos(angle) * speed * 1.35,
+                            Math.sin(angle) * speed + 2.8,
+                            (Math.random() - 0.3) * 3.5
+                        ),
+                        spin: new THREE.Vector3(
+                            (Math.random() - 0.5) * 4,
+                            (Math.random() - 0.5) * 4,
+                            (Math.random() - 0.5) * 4
+                        ),
+                        life: 4.2
+                    });
+                }
             }
-            for (let i = 0; i < 48; i++) {
-                const mat = new THREE.MeshStandardMaterial({
-                    color: petalPalette[i % petalPalette.length],
-                    emissive: 0x551030,
-                    emissiveIntensity: 0.45,
-                    roughness: 0.3,
-                    side: THREE.DoubleSide
-                });
-                const mesh = new THREE.Mesh(floatingPetalGeo, mat);
-                mesh.position.set(0, 0, 2);
+
+            // Plus 75 fast swirling 3D petals & mini 3D hearts
+            for (let i = 0; i < 75; i++) {
+                const isHeart = i % 3 === 0;
+                const mesh = isHeart
+                    ? create3DHeart(heartColors[i % heartColors.length], 0.24)
+                    : new THREE.Mesh(floatingPetalGeo, new THREE.MeshStandardMaterial({
+                        color: petalPalette[i % petalPalette.length],
+                        emissive: 0x551030,
+                        emissiveIntensity: 0.5,
+                        roughness: 0.3,
+                        side: THREE.DoubleSide
+                    }));
+                mesh.position.set(0, 0, 2.5);
                 scene.add(mesh);
 
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.random() * Math.PI;
-                const speed = 3.5 + Math.random() * 6.0;
+                const speed = 4.0 + Math.random() * 7.0;
                 burstPetals.push({
                     mesh,
                     vel: new THREE.Vector3(
-                        Math.sin(phi) * Math.cos(theta) * speed,
-                        Math.cos(phi) * speed + 2.2,
-                        Math.sin(phi) * Math.sin(theta) * speed * 0.6
+                        Math.sin(phi) * Math.cos(theta) * speed * 1.2,
+                        Math.cos(phi) * speed + 2.5,
+                        Math.sin(phi) * Math.sin(theta) * speed * 0.7
                     ),
-                    life: 2.8
+                    life: 3.2
                 });
             }
         }
