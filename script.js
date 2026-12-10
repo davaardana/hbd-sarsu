@@ -335,25 +335,30 @@ document.addEventListener('DOMContentLoaded', () => {
         return group;
     }
 
-    // 3D EXTRUDED GLOSSY HEART (Love-Love 3D)
-    const heartShape = new THREE.Shape();
-    heartShape.moveTo(0, 0.25);
-    heartShape.bezierCurveTo(0, 0.25, -0.05, 0.55, -0.35, 0.55);
-    heartShape.bezierCurveTo(-0.7, 0.55, -0.7, 0.1, -0.7, 0.1);
-    heartShape.bezierCurveTo(-0.7, -0.25, -0.35, -0.55, 0, -0.8);
-    heartShape.bezierCurveTo(0.35, -0.55, 0.7, -0.25, 0.7, 0.1);
-    heartShape.bezierCurveTo(0.7, 0.1, 0.7, 0.55, 0.35, 0.55);
-    heartShape.bezierCurveTo(0.1, 0.55, 0, 0.25, 0, 0.25);
+    // 3D EXTRUDED GLOSSY HEART (Love-Love 3D) - Lazy initialized to avoid TDZ
+    let _heart3DGeo = null;
+    function getHeart3DGeo() {
+        if (_heart3DGeo) return _heart3DGeo;
+        const heartShape = new THREE.Shape();
+        heartShape.moveTo(0, 0.25);
+        heartShape.bezierCurveTo(0, 0.25, -0.05, 0.55, -0.35, 0.55);
+        heartShape.bezierCurveTo(-0.7, 0.55, -0.7, 0.1, -0.7, 0.1);
+        heartShape.bezierCurveTo(-0.7, -0.25, -0.35, -0.55, 0, -0.8);
+        heartShape.bezierCurveTo(0.35, -0.55, 0.7, -0.25, 0.7, 0.1);
+        heartShape.bezierCurveTo(0.7, 0.1, 0.7, 0.55, 0.35, 0.55);
+        heartShape.bezierCurveTo(0.1, 0.55, 0, 0.25, 0, 0.25);
 
-    const heart3DGeo = new THREE.ExtrudeGeometry(heartShape, {
-        depth: 0.22,
-        bevelEnabled: true,
-        bevelSegments: 4,
-        steps: 1,
-        bevelSize: 0.08,
-        bevelThickness: 0.08
-    });
-    heart3DGeo.center();
+        _heart3DGeo = new THREE.ExtrudeGeometry(heartShape, {
+            depth: 0.22,
+            bevelEnabled: true,
+            bevelSegments: 4,
+            steps: 1,
+            bevelSize: 0.08,
+            bevelThickness: 0.08
+        });
+        _heart3DGeo.center();
+        return _heart3DGeo;
+    }
 
     function create3DHeart(color = 0xff2a85, scale = 0.55) {
         const mat = new THREE.MeshStandardMaterial({
@@ -363,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
             roughness: 0.2,
             metalness: 0.25
         });
-        const mesh = new THREE.Mesh(heart3DGeo, mat);
+        const mesh = new THREE.Mesh(getHeart3DGeo(), mat);
         mesh.scale.setScalar(scale);
         return mesh;
     }
