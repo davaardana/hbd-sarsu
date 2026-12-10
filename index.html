@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Undangan Spesial untuk Nana ✉️✨</title>
+    <title>Happy 23rd Birthday Sarsu! 🎂🐑🖤</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Pinyon+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Pinyon+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
         rel="stylesheet">
 
-    <!-- Three.js Engine for Hyperspeed Background -->
+    <!-- Three.js Engine for 3D Flowers & Birthday Scene -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- GSAP Animation Engine -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -24,26 +24,23 @@
 
 <body>
 
-    <!-- Fullscreen Hyperspeed Canvas Background (Pink/Magenta Gradient) -->
+    <!-- Fullscreen 3D Three.js Flower Garden & Sparkles Background -->
     <div id="hyperspeed-container" class="hyperspeed-container"></div>
 
-    <!-- Local Audio Player for "Awal Kisah Selamanya" -->
+    <!-- Audio Player for "Happy Birthday to You" -->
     <audio id="bg-music" loop preload="auto">
-        <source src="awalkisahselamanya.mp3" type="audio/mpeg">
-        <source
-            src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-wedding-love-116035.mp3"
-            type="audio/mpeg">
+        <source src="assets/happy-birthday.ogg" type="audio/ogg">
     </audio>
 
     <!-- Floating Audio Control Widget -->
     <div class="music-widget" id="music-widget">
         <div class="disc-container">
             <div class="vinyl-disc" id="vinyl-disc"></div>
-            <div class="music-note-icon">🎵</div>
+            <div class="music-note-icon">🎂</div>
         </div>
         <div class="song-info">
-            <span class="song-title">Awal Kisah Selamanya</span>
-            <span class="song-status" id="song-status">Tap love to play music 💖</span>
+            <span class="song-title">Happy Birthday to You</span>
+            <span class="song-status" id="song-status">Tap buat putar lagu 🎵</span>
         </div>
         <button class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle Music">
             <svg id="play-icon" viewBox="0 0 24 24" class="icon">
@@ -55,7 +52,7 @@
         </button>
     </div>
 
-    <!-- Mouse Cursor Trail Container (Pure Love Vector Trail) -->
+    <!-- Mouse Cursor Trail Container (Pure Love & Petal Trail) -->
     <div id="love-cursor-container" class="love-cursor-container"></div>
 
     <!-- Floating Sparkles Container -->
@@ -65,22 +62,24 @@
     <main class="app-container">
 
         <!-- ==========================================
-             HALAMAN 1: SURAT TERTUTUP
+             HALAMAN 1: KARTU TERTUTUP (3D ENVELOPE)
              ========================================== -->
         <section class="page page-closed active" id="page-1">
             <div class="page1-content">
-                <!-- Stippled Red Heart PNG (Posisikan di Belakang Teks) -->
+                <!-- Decorative Heart / Bouquet Click Target -->
                 <div class="heart-stipple-wrapper" id="heart-stipple-click">
-                    <img src="stippled_red_heart.png" class="heart-stipple-png" alt="Stippled Red Heart">
+                    <img src="stippled_red_heart.png" class="heart-stipple-png" alt="3D Flower Heart">
                 </div>
 
-                <!-- Calligraphy Heading Top Left (Hello Nana,) -->
+                <!-- Calligraphy Heading Top Left -->
                 <div class="header-calligraphy">
-                    <span class="word-hello">Hello</span>
-                    <span class="word-love">Nana,</span>
+                    <span class="bday-pill">LEVEL 23 UNLOCKED ✨</span>
+                    <span class="word-hello">Happy 23rd,</span>
+                    <span class="word-love">Sarsu!</span>
+                    <span class="subtitle-sheep">aka domba hitamku 🐑🖤</span>
                 </div>
 
-                <!-- Envelope Sealed Container -->
+                <!-- 3D Envelope Sealed Container -->
                 <div class="envelope-wrapper" id="closed-envelope-wrapper">
                     <div class="envelope closed-envelope" id="envelope-interactive">
                         <div class="env-body">
@@ -93,19 +92,16 @@
                         <!-- Wax Seal in Center -->
                         <div class="wax-seal" id="wax-seal">
                             <div class="wax-seal-inner">
-                                <svg class="seal-heart" viewBox="0 0 24 24">
-                                    <path fill="#8b0000"
-                                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                                </svg>
+                                <span class="seal-age">23</span>
                             </div>
                             <div class="pulse-ring"></div>
                         </div>
                     </div>
 
-                    <!-- Prompt Instruction: Klik Love Pada Surat -->
-                    <div class="tap-hint">
-                        <span class="hint-icon">💖</span>
-                        <span class="hint-text">Klik Love Pada Surat</span>
+                    <!-- Prompt Instruction -->
+                    <div class="tap-hint" id="tap-hint-btn">
+                        <span class="hint-icon">🌸</span>
+                        <span class="hint-text">Tap amplop buat buka ucapan 23th!</span>
                     </div>
                 </div>
             </div>
@@ -113,58 +109,71 @@
 
 
         <!-- ==========================================
-             HALAMAN 2: SURAT TERBUKA
+             HALAMAN 2: KARTU ULANG TAHUN 3D TERBUKA
              ========================================== -->
         <section class="page page-opened hidden" id="page-2">
-            <div class="dark-mood-bg"></div>
-
             <div class="page2-content">
-                <!-- Floating Top Navigation Bar (Tombol Tutup Surat Melayang Di Kiri Atas) -->
+                <!-- Floating Top Navigation Bar -->
                 <div class="top-nav-bar">
                     <button class="back-btn" id="btn-back-to-p1">
                         <svg viewBox="0 0 24 24" width="18" height="18">
                             <path fill="currentColor"
                                 d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
                         </svg>
-                        Tutup Surat
+                        Tutup Kartu
                     </button>
                 </div>
 
-                <!-- Open Crimson Envelope Container -->
-                <div class="open-envelope-container">
+                <!-- 3D Open Birthday Card & Crimson Envelope -->
+                <div class="open-envelope-container" id="card-3d-stage">
                     <div class="crimson-envelope">
                         <div class="env-open-flap-top"></div>
                         <div class="env-open-inner-shadow"></div>
 
-                        <!-- Ripped / Torn Deckle Edge Paper inside envelope -->
+                        <!-- Textured Vintage Cardstock Paper Letter (From Wikimedia/Google) -->
                         <div class="torn-paper-letter" id="torn-letter">
                             <div class="paper-texture"></div>
                             <div class="torn-edge-top"></div>
 
                             <div class="letter-inner-content">
-                                <h1 class="letter-salutation">Dear Nana,</h1>
+                                <div class="card-badge-row">
+                                    <span class="card-age-badge">🎂 HAPPY 23RD BIRTHDAY</span>
+                                    <span class="card-sheep-badge">🐑 DOMBA HITAMKU</span>
+                                </div>
 
-                                <!-- Frame Foto Nana -->
-                                <div class="bila-photo-frame">
+                                <h1 class="letter-salutation">HBD ke-23, Sarsu!</h1>
+
+                                <!-- Interactive 11-Photo Polaroid Gallery -->
+                                <div class="bila-photo-frame" id="photo-frame-3d">
                                     <div class="bila-photo-wrapper">
-                                        <img src="nana.jpg" alt="Foto Nana" class="bila-photo">
+                                        <img src="photos/sarsu-01.jpg" alt="Foto Sarsu" class="bila-photo" id="gallery-main-img">
                                     </div>
-                                    <span class="photo-caption">Coffee time? ☕✨</span>
+                                    <div class="gallery-controls">
+                                        <button class="gallery-nav-btn" id="prev-photo-btn" type="button" aria-label="Foto sebelumnya">‹</button>
+                                        <span class="photo-caption" id="photo-caption">1 / 11 • Domba hitam mode slay 🐑✨</span>
+                                        <button class="gallery-nav-btn" id="next-photo-btn" type="button" aria-label="Foto berikutnya">›</button>
+                                    </div>
+                                    <div class="photo-thumbs" id="photo-thumbs"></div>
                                 </div>
 
                                 <div class="letter-body">
-                                    <p class="highlight-text">Let's grab a casual coffee! ☕✨</p>
-                                    <p>Halo Nana! Hari Jumat malam tanggal 18 Dec jam 7 malam ada waktu kosong engga? Aku mau ngajak kamu ngopi ☕✨</p>
-                                    <p>Tapi santai aja yaa... kalo emang Nana engga bisa atau lagi ada acara lain, ya its oke banget kok! Don't worry 😊</p>
+                                    <p class="highlight-text">Yoo Sarsu, domba hitamku! Selamat ulang tahun ke-23 yaa! 🎉🎂</p>
+                                    <p>Gak kerasa banget udah level 23 aja nih. Makasih udah selalu jadi orang paling seru, random, kadang ngeselin dikit, tapi tetep paling bikin kangen ✨</p>
+                                    <p>Di umur 23 ini semoga semua wishlist lu auto ke-checkout, rezeki ngalir terus, hati adem, makin glowing, dan tetep jadi domba hitam kesayangan yang gak pernah ngebosenin 🐑🖤</p>
 
                                     <div class="gen-z-note">
-                                        <p>✨ <em>Just a warm invitation for coffee & good talks this Friday night, Dec 18 at 7 PM. If you're busy or can't make it, no pressure at all! 💖</em></p>
+                                        <p>🌸 <em>No pressure, enjoy your 23rd chapter to the fullest! Bunga-bunga 3D ini spesial buat lu hari ini. Keep shining, Sarsu! 💖</em></p>
                                     </div>
                                 </div>
 
+                                <!-- Interactive 3D Flower Burst Button -->
+                                <button class="wish-btn" id="wish-burst-btn" type="button">
+                                    🌸 Make a Wish & Tebar Bunga 3D! 🎂
+                                </button>
+
                                 <div class="letter-closing">
-                                    <span class="closing-phrase">Hope to see you there,</span>
-                                    <span class="letter-signature">Special For Nana 💖</span>
+                                    <span class="closing-phrase">With love & good vibes,</span>
+                                    <span class="letter-signature">For Sarsu Domba Hitamku 💖</span>
                                 </div>
                             </div>
 
@@ -178,10 +187,10 @@
 
                         <!-- Envelope Details Typography -->
                         <div class="env-brand-left">
-                            SPECIAL EDITION<br>FOR NANA
+                            23RD BIRTHDAY<br>SARSU EDITION
                         </div>
                         <div class="env-brand-right">
-                            COFFEE DATE<br>FRIDAY 18 DEC 7 PM ☕
+                            DOMBA HITAMKU<br>CHAPTER 23 🐑🖤
                         </div>
 
                         <!-- Silk Cream Ribbon Bow overlay -->

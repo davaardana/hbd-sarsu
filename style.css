@@ -250,21 +250,37 @@ html, body {
     filter: drop-shadow(0 6px 20px rgba(255, 42, 133, 0.5));
 }
 
-/* Calligraphy Heading Top Left (HELLO NANA PALING DEPAN) */
+/* Calligraphy Heading Top Left (HAPPY 23RD SARSU) */
 .header-calligraphy {
     display: flex;
     flex-direction: column;
-    margin-top: 20px;
-    z-index: 30; /* MAJU PALING DEPAN */
+    align-items: flex-start;
+    margin-top: 24px;
+    z-index: 30;
     position: relative;
     pointer-events: none;
 }
 
+.bday-pill {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #FFE6F2;
+    background: linear-gradient(135deg, rgba(255, 42, 133, 0.85), rgba(160, 40, 220, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 16px rgba(255, 42, 133, 0.45);
+}
+
 .word-hello {
     font-family: var(--font-script);
-    font-size: 78px;
+    font-size: 64px;
     color: #FFF;
-    line-height: 0.9;
+    line-height: 0.95;
     letter-spacing: 1px;
     text-shadow: 
         0 0 15px rgba(255, 42, 133, 0.9),
@@ -274,15 +290,30 @@ html, body {
 
 .word-love {
     font-family: var(--font-script);
-    font-size: 88px;
+    font-size: 86px;
     color: #FFF;
     line-height: 0.9;
-    margin-left: 45px;
-    margin-top: -10px;
+    margin-left: 36px;
+    margin-top: -6px;
     text-shadow: 
         0 0 15px rgba(255, 42, 133, 0.9),
         0 0 30px rgba(224, 64, 251, 0.7),
         2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.subtitle-sheep {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFD6EA;
+    margin-left: 42px;
+    margin-top: 6px;
+    background: rgba(20, 8, 22, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 102, 178, 0.35);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Envelope Container */
@@ -413,14 +444,13 @@ html, body {
     box-shadow: inset 0 2px 5px rgba(0,0,0,0.4);
 }
 
-.seal-heart {
-    width: 22px;
-    height: 22px;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
-}
-
-.seal-heart path {
-    fill: #FFF;
+.seal-age {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 800;
+    color: #FFF;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
 }
 
 .pulse-ring {
@@ -528,14 +558,15 @@ html, body {
     transform: scale(1.05);
 }
 
-/* Open Crimson Envelope Wrapper */
+/* Open Crimson Envelope Wrapper with 3D Perspective */
 .open-envelope-container {
     position: relative;
     width: 100%;
-    max-width: 350px;
-    margin-top: 170px;
-    margin-top: 40px;
+    max-width: 365px;
+    margin-top: 35px;
     margin-bottom: 30px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
 }
 
 .crimson-envelope {
@@ -548,6 +579,8 @@ html, body {
     box-shadow: 
         0 25px 50px rgba(0, 0, 0, 0.7),
         0 0 30px rgba(255, 42, 133, 0.3);
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
 }
 
 /* Open Flap top triangle pointing UP */
@@ -574,30 +607,34 @@ html, body {
     z-index: 3;
 }
 
-/* Ripped / Deckle Edge White Paper Letter inside envelope */
+/* Ripped / Deckle Edge Textured Vintage Paper Letter inside envelope */
 .torn-paper-letter {
     position: absolute;
-    top: -160px;
+    top: -165px;
     left: 12px;
     right: 12px;
-    background: #FAF7F0;
-    border-radius: 2px;
+    background-color: #FAF4E8;
+    background-image:
+        linear-gradient(rgba(255, 250, 242, 0.80), rgba(252, 245, 232, 0.84)),
+        url('assets/paper-texture.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 3px;
     box-shadow: 
         0 -8px 25px rgba(0, 0, 0, 0.35),
-        0 4px 15px rgba(0, 0, 0, 0.15);
+        0 8px 24px rgba(0, 0, 0, 0.25);
     z-index: 10;
-    padding: 22px 18px 20px 18px;
-    transform: rotate(-1deg);
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.5s ease;
-    cursor: pointer;
+    padding: 20px 16px 18px 16px;
+    transform: rotate(-1deg) translateZ(18px);
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), top 0.45s ease;
 }
 
 .torn-paper-letter:hover,
 .torn-paper-letter.expanded {
-    top: -210px;
-    transform: rotate(0deg) scale(1.02);
+    top: -195px;
+    transform: rotate(0deg) scale(1.015) translateZ(26px);
     z-index: 20;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
 }
 
 /* Deckle Ripped Edge SVG simulation top & bottom */
@@ -631,26 +668,53 @@ html, body {
     gap: 8px;
 }
 
-.letter-salutation {
-    font-family: var(--font-script);
-    font-size: 36px;
-    color: #8B0000;
-    font-weight: 400;
-    line-height: 1;
+.card-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
 }
 
-/* Foto Nana Styling inside paper */
+.card-age-badge,
+.card-sheep-badge {
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.card-age-badge {
+    background: linear-gradient(135deg, #FF2A85, #C2185B);
+    color: #FFF;
+}
+
+.card-sheep-badge {
+    background: #23192D;
+    color: #FFE6F2;
+}
+
+.letter-salutation {
+    font-family: var(--font-script);
+    font-size: 34px;
+    color: #8B0000;
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+/* Foto Sarsu Interactive Polaroid Gallery inside paper */
 .bila-photo-frame {
     background: #FFFFFF;
-    padding: 6px 6px 10px 6px;
+    padding: 8px 8px 10px 8px;
     border-radius: 6px;
     box-shadow: 
-        0 4px 15px rgba(139, 0, 0, 0.12),
-        0 1px 3px rgba(0, 0, 0, 0.08);
-    margin: 12px auto 10px auto;
-    max-width: 210px;
-    width: fit-content;
-    transform: rotate(-1.5deg);
+        0 6px 18px rgba(139, 0, 0, 0.16),
+        0 1px 4px rgba(0, 0, 0, 0.1);
+    margin: 6px auto 8px auto;
+    width: 100%;
+    max-width: 245px;
+    transform: rotate(-1deg);
     transition: transform 0.3s ease;
     display: flex;
     flex-direction: column;
@@ -658,7 +722,7 @@ html, body {
 }
 
 .bila-photo-frame:hover {
-    transform: rotate(0deg) scale(1.02);
+    transform: rotate(0deg) scale(1.015);
 }
 
 .bila-photo-wrapper {
@@ -667,23 +731,109 @@ html, body {
     border-radius: 4px;
     display: flex;
     justify-content: center;
+    background: #F6EFE6;
 }
 
 .bila-photo {
     width: 100%;
     height: auto;
-    max-height: 360px;
+    max-height: 270px;
     object-fit: contain;
     display: block;
     border-radius: 4px;
+    transition: opacity 0.25s ease;
+}
+
+.gallery-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.gallery-nav-btn {
+    background: #8B0000;
+    color: #FFF;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.gallery-nav-btn:hover {
+    background: #FF2A85;
+    transform: scale(1.1);
 }
 
 .photo-caption {
     font-family: var(--font-typewriter);
-    font-size: 10px;
+    font-size: 9.5px;
     color: #8B0000;
+    letter-spacing: 0.3px;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.photo-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 7px;
+    width: 100%;
+}
+
+.photo-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    opacity: 0.6;
+    transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-thumb:hover {
+    opacity: 0.95;
+    transform: scale(1.1);
+}
+
+.photo-thumb.active {
+    opacity: 1;
+    border-color: #FF2A85;
+    transform: scale(1.12);
+}
+
+.wish-btn {
     margin-top: 6px;
-    letter-spacing: 0.5px;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #FF2A85 0%, #D81B60 50%, #9C27B0 100%);
+    color: #FFF;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(255, 42, 133, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 22px rgba(255, 42, 133, 0.5);
 }
 
 .letter-body {
