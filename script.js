@@ -426,28 +426,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================================================
-    // 3. 11-PHOTO POLAROID GALLERY FOR SARSU (DOMBA HITAMKU)
+    // 3. 11-PHOTO POLAROID GALLERY FOR SARSU (PILIHAN FOTO + KATA-KATA GEN Z)
     // ==========================================================================
     const photosData = [
-        { src: 'photos/sarsu-01.jpg', caption: 'Pose andalan domba hitam 🐑✨' },
-        { src: 'photos/sarsu-02.jpg', caption: 'Mode cute tapi tetep slay 💅' },
-        { src: 'photos/sarsu-03.jpg', caption: 'Mirror selfie check! 📸' },
-        { src: 'photos/sarsu-04.jpg', caption: 'Melet dikit biar gemes 😜' },
-        { src: 'photos/sarsu-05.jpg', caption: 'Muka judes tapi ngangenin 😂🖤' },
-        { src: 'photos/sarsu-06.jpg', caption: 'Bestie vibes only 💖' },
-        { src: 'photos/sarsu-07.jpg', caption: 'Candid aesthetic coffee time ☕' },
-        { src: 'photos/sarsu-08.jpg', caption: 'Senyum manis level 23 🌸' },
-        { src: 'photos/sarsu-09.jpg', caption: 'Always glowing, Sarsu! ✨' },
-        { src: 'photos/sarsu-10.jpg', caption: 'OOTD on point banget 🔥' },
-        { src: 'photos/sarsu-11.jpg', caption: 'Happy 23rd Birthday Domba Hitamku! 🎂🐑' }
+        { src: 'photos/sarsu-01.jpg', caption: 'Pose andalan domba hitam 🐑✨ — semoga di umur 23 makin slay & bahagia terus!' },
+        { src: 'photos/sarsu-02.jpg', caption: 'Mode cute tapi tetep elegan 💅 — jangan pernah berubah jadi versi yang ngebosenin ya!' },
+        { src: 'photos/sarsu-03.jpg', caption: 'Mirror selfie check! 📸 — semoga semua target & wishlist lu tahun ini auto checklist.' },
+        { src: 'photos/sarsu-04.jpg', caption: 'Melet dikit biar gemes 😜 — tetep jadi Sarsu yang random, seru, & bikin ketawa terus.' },
+        { src: 'photos/sarsu-05.jpg', caption: 'Muka judes tapi ngangenin 😂🖤 — sehat terus, mental aman, & rezeki lancar jaya!' },
+        { src: 'photos/sarsu-06.jpg', caption: 'Bestie vibes only 💖 — dikelilingi orang-orang baik yang selalu support lu.' },
+        { src: 'photos/sarsu-07.jpg', caption: 'Candid aesthetic coffee time ☕ — jangan lupa istirahat & nikmatin hal-hal kecil.' },
+        { src: 'photos/sarsu-08.jpg', caption: 'Senyum manis level 23 🌸 — semoga hari-hari lu ke depan selalu secerah senyum ini.' },
+        { src: 'photos/sarsu-09.jpg', caption: 'Always glowing, Sarsu! ✨ — makin dewasa, makin bijak, tapi tetep fun!' },
+        { src: 'photos/sarsu-10.jpg', caption: 'OOTD on point banget 🔥 — level 23 harus makin percaya diri & bersinar.' },
+        { src: 'photos/sarsu-11.jpg', caption: 'Happy 23rd Birthday Domba Hitamku! 🎂🐑 — enjoy your special day to the fullest!' }
     ];
 
     let currentPhotoIdx = 0;
     const galleryMainImg = document.getElementById('gallery-main-img');
     const photoCaption = document.getElementById('photo-caption');
+    const photoCounter = document.getElementById('photo-counter');
     const prevPhotoBtn = document.getElementById('prev-photo-btn');
     const nextPhotoBtn = document.getElementById('next-photo-btn');
     const photoThumbs = document.getElementById('photo-thumbs');
+    const photoFrame3d = document.getElementById('photo-frame-3d');
 
     function renderGallery(index) {
         currentPhotoIdx = (index + photosData.length) % photosData.length;
@@ -460,8 +462,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 galleryMainImg.style.opacity = '1';
             }, 120);
         }
+        if (photoCounter) {
+            photoCounter.textContent = `${currentPhotoIdx + 1} / ${photosData.length}`;
+        }
         if (photoCaption) {
-            photoCaption.textContent = `${currentPhotoIdx + 1} / ${photosData.length} • ${item.caption}`;
+            photoCaption.textContent = item.caption;
         }
         if (photoThumbs) {
             const thumbs = photoThumbs.querySelectorAll('.photo-thumb');
@@ -496,6 +501,22 @@ document.addEventListener('DOMContentLoaded', () => {
             e.stopPropagation();
             renderGallery(currentPhotoIdx + 1);
         });
+    }
+
+    // Touch swipe support on photo frame for mobile/tablet
+    if (photoFrame3d) {
+        let touchStartX = 0;
+        photoFrame3d.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        photoFrame3d.addEventListener('touchend', (e) => {
+            if (e.changedTouches && e.changedTouches[0]) {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 40) {
+                    renderGallery(dx < 0 ? currentPhotoIdx + 1 : currentPhotoIdx - 1);
+                }
+            }
+        }, { passive: true });
     }
 
 
@@ -618,105 +639,115 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================================================
-    // 5. AUDIO PLAYER: "HAPPY BIRTHDAY TO YOU" + WEB AUDIO MUSIC BOX FALLBACK
+    // 5. YOUTUBE 2-TRACK PLAYER: HBD VER INDIA & MAC MILLER - CINDERELLA
     // ==========================================================================
-    const bgMusic = document.getElementById('bg-music');
+    const tracks = [
+        { id: 'KnJ7oeJzXyo', title: 'HBD Ver India 🇮🇳🎂' },
+        { id: 'jq-upa8tsG4', title: 'Mac Miller - Cinderella 🎶' }
+    ];
+    let currentTrackIdx = 0;
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingPlay = false;
+
     const vinylDisc = document.getElementById('vinyl-disc');
+    const songTitleEl = document.getElementById('song-title');
     const songStatus = document.getElementById('song-status');
     const musicToggleBtn = document.getElementById('music-toggle-btn');
     const playIcon = document.getElementById('play-icon');
     const pauseIcon = document.getElementById('pause-icon');
+    const trackChips = document.querySelectorAll('.track-chip');
 
     let isMusicPlaying = false;
-    let synthPlaying = false;
-    let synthTimer = null;
-    let audioCtx = null;
-
-    if (bgMusic) {
-        bgMusic.volume = 0.75;
-    }
-
-    // Sweet Web Audio API "Happy Birthday to You" Music Box fallback (for Safari/iOS or offline)
-    const hbdNotes = [
-        [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
-        [261.63, 0.35], [261.63, 0.25], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0],
-        [261.63, 0.35], [261.63, 0.25], [523.25, 0.6], [440.00, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 0.9],
-        [466.16, 0.35], [466.16, 0.25], [440.00, 0.6], [349.23, 0.6], [392.00, 0.6], [349.23, 1.2]
-    ];
-
-    function startSynthHBD() {
-        if (synthPlaying) return;
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        synthPlaying = true;
-        let idx = 0;
-
-        function playNextNote() {
-            if (!synthPlaying) return;
-            const [freq, dur] = hbdNotes[idx];
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + dur);
-
-            idx = (idx + 1) % hbdNotes.length;
-            synthTimer = setTimeout(playNextNote, dur * 1000);
-        }
-
-        playNextNote();
-    }
-
-    function stopSynthHBD() {
-        synthPlaying = false;
-        if (synthTimer) {
-            clearTimeout(synthTimer);
-            synthTimer = null;
-        }
-    }
 
     function setPlayingUI(playing) {
         isMusicPlaying = playing;
         if (vinylDisc) vinylDisc.classList.toggle('spinning', playing);
-        if (songStatus) songStatus.textContent = playing ? 'Playing • Happy Birthday 🎂' : 'Paused';
+        if (songTitleEl) songTitleEl.textContent = tracks[currentTrackIdx].title;
+        if (songStatus) songStatus.textContent = playing ? `Playing • ${tracks[currentTrackIdx].title}` : 'Paused • Tap play 🎵';
         if (playIcon) playIcon.classList.toggle('hidden', playing);
         if (pauseIcon) pauseIcon.classList.toggle('hidden', !playing);
     }
 
+    // Load YouTube IFrame Player API
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player('yt-player', {
+            height: '200',
+            width: '200',
+            videoId: tracks[currentTrackIdx].id,
+            playerVars: {
+                autoplay: 0,
+                controls: 0,
+                loop: 1,
+                playlist: tracks[currentTrackIdx].id,
+                playsinline: 1
+            },
+            events: {
+                onReady: () => {
+                    ytReady = true;
+                    ytPlayer.setVolume(80);
+                    if (pendingPlay) {
+                        pendingPlay = false;
+                        ytPlayer.playVideo();
+                        setPlayingUI(true);
+                    }
+                },
+                onStateChange: (event) => {
+                    if (event.data === YT.PlayerState.PLAYING) {
+                        setPlayingUI(true);
+                    } else if (event.data === YT.PlayerState.PAUSED) {
+                        setPlayingUI(false);
+                    } else if (event.data === YT.PlayerState.ENDED) {
+                        ytPlayer.playVideo();
+                    }
+                }
+            }
+        });
+    };
+
     function playMusic() {
-        if (bgMusic && bgMusic.canPlayType('audio/ogg; codecs="vorbis"')) {
-            bgMusic.play().then(() => {
-                setPlayingUI(true);
-                createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
-            }).catch(() => {
-                startSynthHBD();
-                setPlayingUI(true);
-            });
-        } else {
-            startSynthHBD();
+        if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.playVideo();
             setPlayingUI(true);
-            createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
+        } else {
+            pendingPlay = true;
+            setPlayingUI(true);
         }
     }
 
     function pauseMusic() {
-        if (bgMusic) bgMusic.pause();
-        stopSynthHBD();
+        pendingPlay = false;
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+        }
         setPlayingUI(false);
     }
+
+    function switchTrack(trackIdx) {
+        currentTrackIdx = trackIdx;
+        trackChips.forEach((chip, i) => chip.classList.toggle('active', i === trackIdx));
+        if (songTitleEl) songTitleEl.textContent = tracks[currentTrackIdx].title;
+
+        if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+            ytPlayer.loadVideoById({ videoId: tracks[currentTrackIdx].id });
+            setPlayingUI(true);
+        } else {
+            pendingPlay = true;
+            setPlayingUI(true);
+        }
+    }
+
+    trackChips.forEach((chip) => {
+        chip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(chip.dataset.track, 10) || 0;
+            switchTrack(idx);
+        });
+    });
 
     if (musicToggleBtn) {
         musicToggleBtn.addEventListener('click', (e) => {

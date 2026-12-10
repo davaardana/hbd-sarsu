@@ -27,29 +27,35 @@
     <!-- Fullscreen 3D Three.js Flower Garden & Sparkles Background -->
     <div id="hyperspeed-container" class="hyperspeed-container"></div>
 
-    <!-- Audio Player for "Happy Birthday to You" -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="assets/happy-birthday.ogg" type="audio/ogg">
-    </audio>
+    <!-- YouTube IFrame API for "HBD Ver India" & "Mac Miller - Cinderella" -->
+    <div id="yt-player-container" class="yt-hidden-player" aria-hidden="true">
+        <div id="yt-player"></div>
+    </div>
 
-    <!-- Floating Audio Control Widget -->
+    <!-- Floating Audio Control Widget with Track Switcher -->
     <div class="music-widget" id="music-widget">
-        <div class="disc-container">
-            <div class="vinyl-disc" id="vinyl-disc"></div>
-            <div class="music-note-icon">🎂</div>
+        <div class="music-top-row">
+            <div class="disc-container">
+                <div class="vinyl-disc" id="vinyl-disc"></div>
+                <div class="music-note-icon">🎂</div>
+            </div>
+            <div class="song-info">
+                <span class="song-title" id="song-title">HBD Ver India 🇮🇳🎂</span>
+                <span class="song-status" id="song-status">Tap play atau buka kartu 🎵</span>
+            </div>
+            <button class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle Music">
+                <svg id="play-icon" viewBox="0 0 24 24" class="icon">
+                    <path fill="currentColor" d="M8 5v14l11-7z" />
+                </svg>
+                <svg id="pause-icon" viewBox="0 0 24 24" class="icon hidden">
+                    <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+            </button>
         </div>
-        <div class="song-info">
-            <span class="song-title">Happy Birthday to You</span>
-            <span class="song-status" id="song-status">Tap buat putar lagu 🎵</span>
+        <div class="track-switcher" id="track-switcher">
+            <button type="button" class="track-chip active" data-track="0">🎂 HBD India</button>
+            <button type="button" class="track-chip" data-track="1">🎶 Cinderella - Mac Miller</button>
         </div>
-        <button class="music-toggle-btn" id="music-toggle-btn" aria-label="Toggle Music">
-            <svg id="play-icon" viewBox="0 0 24 24" class="icon">
-                <path fill="currentColor" d="M8 5v14l11-7z" />
-            </svg>
-            <svg id="pause-icon" viewBox="0 0 24 24" class="icon hidden">
-                <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-            </svg>
-        </button>
     </div>
 
     <!-- Mouse Cursor Trail Container (Pure Love & Petal Trail) -->
@@ -142,27 +148,25 @@
                                 </div>
 
                                 <h1 class="letter-salutation">HBD ke-23, Sarsu!</h1>
+                                <p class="short-intro">Yoo <strong>Sarsu domba hitamku</strong> 🐑🖤 Selamat ulang tahun ke-23! Pilih fotonya di bawah, masing-masing ada sedikit kata-kata buat lu ✨</p>
 
-                                <!-- Interactive 11-Photo Polaroid Gallery -->
+                                <!-- Interactive Larger 11-Photo Polaroid Gallery + Kata-kata -->
                                 <div class="bila-photo-frame" id="photo-frame-3d">
                                     <div class="bila-photo-wrapper">
                                         <img src="photos/sarsu-01.jpg" alt="Foto Sarsu" class="bila-photo" id="gallery-main-img">
                                     </div>
                                     <div class="gallery-controls">
                                         <button class="gallery-nav-btn" id="prev-photo-btn" type="button" aria-label="Foto sebelumnya">‹</button>
-                                        <span class="photo-caption" id="photo-caption">1 / 11 • Domba hitam mode slay 🐑✨</span>
+                                        <span class="photo-counter" id="photo-counter">1 / 11</span>
                                         <button class="gallery-nav-btn" id="next-photo-btn" type="button" aria-label="Foto berikutnya">›</button>
                                     </div>
+                                    <p class="photo-caption" id="photo-caption">Pose andalan domba hitam 🐑✨ — semoga di umur 23 makin slay & bahagia terus!</p>
                                     <div class="photo-thumbs" id="photo-thumbs"></div>
                                 </div>
 
                                 <div class="letter-body">
-                                    <p class="highlight-text">Yoo Sarsu, domba hitamku! Selamat ulang tahun ke-23 yaa! 🎉🎂</p>
-                                    <p>Gak kerasa banget udah level 23 aja nih. Makasih udah selalu jadi orang paling seru, random, kadang ngeselin dikit, tapi tetep paling bikin kangen ✨</p>
-                                    <p>Di umur 23 ini semoga semua wishlist lu auto ke-checkout, rezeki ngalir terus, hati adem, makin glowing, dan tetep jadi domba hitam kesayangan yang gak pernah ngebosenin 🐑🖤</p>
-
                                     <div class="gen-z-note">
-                                        <p>🌸 <em>No pressure, enjoy your 23rd chapter to the fullest! Bunga-bunga 3D ini spesial buat lu hari ini. Keep shining, Sarsu! 💖</em></p>
+                                        <p>🎂 <em>Happy 23rd chapter, Sarsu domba hitamku! Wishlist auto ke-checkout, rezeki lancar, hati adem, & tetep jadi versi paling seru! 🌸💖</em></p>
                                     </div>
                                 </div>
 
